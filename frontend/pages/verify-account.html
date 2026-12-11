@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Account | Smart Rental Platform</title>
+
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <style>
+        .verification-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .verification-email {
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .otp-input {
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 8px;
+        }
+
+        .resend-btn {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .resend-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .verification-message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Smart Rental</h1>
+
+            <h2>Verify Your Email</h2>
+
+            <div class="verification-info">
+
+                <p>
+                    We sent a 6-digit verification code to:
+                </p>
+
+                <div class="form-group">
+
+                    <label for="verificationEmailInput">
+                        Email
+                    </label>
+
+                    <input type="email" id="verificationEmailInput" placeholder="Enter your registered email" required>
+
+                </div>
+
+                <p>
+                    The code is valid for 10 minutes.
+                </p>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- EMAIL OTP FORM -->
+            <!-- ========================= -->
+
+            <form id="verifyEmailForm">
+
+                <div class="form-group">
+
+                    <label for="emailOtp">
+                        Email OTP
+                    </label>
+
+                    <input type="text" id="emailOtp" class="otp-input" placeholder="000000" maxlength="6"
+                        inputmode="numeric" autocomplete="one-time-code" required>
+
+                </div>
+
+
+                <button type="submit" class="auth-btn" id="verifyEmailButton">
+
+                    Verify Email
+
+                </button>
+
+            </form>
+
+
+            <!-- ========================= -->
+            <!-- RESEND OTP -->
+            <!-- ========================= -->
+
+            <button type="button" class="resend-btn" id="resendEmailOtpButton">
+
+                Resend OTP
+
+            </button>
+
+
+            <!-- ========================= -->
+            <!-- MESSAGE -->
+            <!-- ========================= -->
+
+            <div id="verificationMessage" class="verification-message">
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- LOGIN -->
+            <!-- ========================= -->
+
+            <div class="auth-links">
+
+                <p>
+
+                    Already verified?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- CONFIG -->
+    <!-- ========================= -->
+
+    <script src="../js/config.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- API -->
+    <!-- ========================= -->
+
+    <script src="../js/api.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- AUTH -->
+    <!-- ========================= -->
+
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

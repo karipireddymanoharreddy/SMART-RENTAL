@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Rentals | Smart Rental Platform</title>
+
+    <link rel="stylesheet"
+          href="../css/my-rentals.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <header class="navbar">
+
+        <h2>Smart Rental Platform</h2>
+
+        <nav>
+
+            <a href="../index.html">
+
+                Home
+
+            </a>
+
+            <a href="create-rental.html">
+
+                Add Rental
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- ========================= -->
+    <!-- PAGE TITLE -->
+    <!-- ========================= -->
+
+    <section class="page-title">
+
+        <h1>
+
+            My Rentals
+
+        </h1>
+
+        <p>
+
+            Manage all your rental listings.
+
+        </p>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- DASHBOARD -->
+    <!-- ========================= -->
+
+    <section class="dashboard">
+
+        <div class="dashboard-card">
+
+            <h2 id="totalRentals">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Rentals
+
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2 id="availableRentals">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Available
+
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2 id="unavailableRentals">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Unavailable
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- RENTAL CONTAINER -->
+    <!-- ========================= -->
+
+    <section
+            id="rentalContainer"
+            class="rental-container">
+
+        <h3>
+
+            Loading rentals...
+
+        </h3>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- LOADING -->
+    <!-- ========================= -->
+
+    <div
+            id="loadingOverlay"
+            class="loading-overlay"
+            style="display:none;">
+
+        <div class="loader">
+
+            Loading...
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script src="../js/config.js"></script>
+
+    <script src="../js/api.js"></script>
+
+    <script src="../js/my-rentals.js"></script>
+
+</body>
+
+</html>

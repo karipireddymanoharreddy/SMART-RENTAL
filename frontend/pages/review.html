@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Write Review</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Write Review</h1>
+
+    <p id="bookingInfo"></p>
+
+    <div class="review-form">
+
+        <label>
+            Rating
+        </label>
+
+        <select id="rating">
+
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+
+        </select>
+
+        <br><br>
+
+        <label>
+            Comment
+        </label>
+
+        <textarea
+                id="comment"
+                rows="6"
+                placeholder="Write your experience...">
+        </textarea>
+
+        <br><br>
+
+        <button id="submitReviewBtn">
+
+            Submit Review
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/review.js"></script>
+
+</body>
+
+</html>

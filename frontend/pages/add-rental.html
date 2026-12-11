@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Rental</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+</head>
+
+<body>
+
+<section class="page-title">
+
+    <h1>
+
+        Add Rental Item
+
+    </h1>
+
+</section>
+
+<form
+        id="addRentalForm"
+        class="auth-form"
+        enctype="multipart/form-data">
+
+    <input
+            type="text"
+            id="title"
+            placeholder="Title"
+            required>
+
+    <textarea
+            id="description"
+            placeholder="Description"
+            required></textarea>
+
+    <input
+            type="text"
+            id="category"
+            placeholder="Category"
+            required>
+
+    <input
+            type="number"
+            id="pricePerDay"
+            placeholder="Price Per Day"
+            required>
+
+    <input
+            type="text"
+            id="location"
+            placeholder="Location"
+            required>
+
+    <input
+            type="file"
+            id="image"
+            accept="image/*"
+            required>
+
+    <button type="submit">
+
+        Add Rental
+
+    </button>
+
+</form>
+
+<script src="../js/config.js"></script>
+<script src="../js/add-rental.js"></script>
+
+</body>
+
+</html>

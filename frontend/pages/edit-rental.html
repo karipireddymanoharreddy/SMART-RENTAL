@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Rental</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+</head>
+
+<body>
+
+<section class="page-title">
+
+    <h1>Edit Rental</h1>
+
+</section>
+
+<form id="editRentalForm"
+      class="auth-form"
+      enctype="multipart/form-data">
+
+    <input
+        type="text"
+        id="title"
+        placeholder="Title"
+        required>
+
+    <textarea
+        id="description"
+        placeholder="Description"
+        required>
+    </textarea>
+
+    <input
+        type="text"
+        id="category"
+        placeholder="Category"
+        required>
+
+    <input
+        type="number"
+        id="pricePerDay"
+        placeholder="Price Per Day"
+        required>
+
+    <input
+        type="text"
+        id="location"
+        placeholder="Enter city, address, or neighborhood"
+        required>
+
+    <label>
+
+        Available
+
+        <input
+            type="checkbox"
+            id="available">
+
+    </label>
+
+    <input
+        type="file"
+        id="image">
+
+    <button type="submit">
+
+        Update Rental
+
+    </button>
+
+</form>
+
+<script src="../js/config.js"></script>
+
+<script src="../js/edit-rental.js"></script>
+
+</body>
+
+</html>

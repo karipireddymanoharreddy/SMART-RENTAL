@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Smart Rental Platform</title>
+
+    <link rel="stylesheet" href="../css/auth.css">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <h1>Smart Rental</h1>
+
+            <h2>Create Account</h2>
+
+            <p>Create your account to start renting.</p>
+
+            <form id="registerForm">
+
+                <!-- ========================= -->
+                <!-- FULL NAME -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input type="text" id="name" placeholder="Enter your full name" minlength="3" maxlength="50"
+                        required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- EMAIL -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="registerEmail">Email</label>
+
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- PHONE -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="phone">Mobile Number</label>
+
+                    <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" pattern="[6-9][0-9]{9}"
+                        maxlength="10" required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- PASSWORD -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="registerPassword">Password</label>
+
+                    <input type="password" id="registerPassword" placeholder="Enter your password" minlength="8"
+                        required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- CONFIRM PASSWORD -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input type="password" id="confirmPassword" placeholder="Re-enter your password" minlength="8"
+                        required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- DATE OF BIRTH -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="dateOfBirth">
+                        Date of Birth
+                    </label>
+
+                    <input type="date" id="dateOfBirth" required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- CITY -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label for="city">
+                        City / Location
+                    </label>
+
+                    <input type="text" id="city" placeholder="Enter your city or location" minlength="2" maxlength="100"
+                        required>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- TERMS -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <input type="checkbox" id="termsAccepted">
+
+                        I accept the
+                        <a href="#" onclick="return false;">
+                            Terms & Conditions
+                        </a>
+
+                    </label>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- PRIVACY -->
+                <!-- ========================= -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <input type="checkbox" id="privacyPolicyAccepted">
+
+                        I accept the
+                        <a href="#" onclick="return false;">
+                            Privacy Policy
+                        </a>
+
+                    </label>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- REGISTER BUTTON -->
+                <!-- ========================= -->
+
+                <button type="submit" class="auth-btn">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <!-- ========================= -->
+            <!-- LOGIN LINK -->
+            <!-- ========================= -->
+
+            <div class="auth-links">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- CONFIG -->
+    <!-- ========================= -->
+
+    <script src="../js/config.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- API -->
+    <!-- ========================= -->
+
+    <script src="../js/api.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- AUTH -->
+    <!-- ========================= -->
+
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

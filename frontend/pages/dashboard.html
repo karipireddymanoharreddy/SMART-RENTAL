@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <a href="../index.html">
+
+            Smart Rental
+
+        </a>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="../index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="rentals.html">Rentals</a>
+        </li>
+
+        <li>
+            <a href="wishlist.html">Wishlist</a>
+        </li>
+
+        <li>
+            <a href="my-bookings.html">My Bookings</a>
+        </li>
+
+        <li>
+            <a href="profile.html">Profile</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- ========================= -->
+<!-- PAGE TITLE -->
+<!-- ========================= -->
+
+<section class="page-title">
+
+    <h1>
+
+        Owner Dashboard
+
+    </h1>
+
+    <p>
+
+        Manage your rental business from one place.
+
+    </p>
+
+</section>
+
+<!-- ========================= -->
+<!-- DASHBOARD CARDS -->
+<!-- ========================= -->
+
+<section class="dashboard">
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <h2 id="totalRentals">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Rentals
+
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2 id="activeRentals">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Active Rentals
+
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2 id="pendingBookings">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Pending Bookings
+
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2 id="completedBookings">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Completed Bookings
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- QUICK ACTIONS -->
+<!-- ========================= -->
+
+<section class="dashboard-actions">
+
+    <button
+            id="addRentalBtn"
+            onclick="window.location.href='add-rental.html'">
+
+        Add Rental
+
+    </button>
+
+    <button id="myRentalsBtn">
+
+        My Rentals
+
+    </button>
+
+    <button id="ownerBookingsBtn">
+
+        Booking Requests
+
+    </button>
+
+    <button onclick="location.href='admin-bookings.html'">
+        Manage Bookings
+    </button>
+
+    <button onclick="location.href='admin-reviews.html'">
+        Manage Reviews
+    </button>
+
+</section>
+
+<!-- ========================= -->
+<!-- JS -->
+<!-- ========================= -->
+
+<script src="../js/config.js"></script>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

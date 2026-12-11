@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>WebSocket Chat Test</title>
+
+</head>
+
+<body>
+
+    <h1>WebSocket Chat Test</h1>
+
+    <p>
+        Booking ID:
+        <input
+            type="number"
+            id="bookingId"
+            placeholder="Enter booking ID">
+    </p>
+
+    <button id="connectBtn">
+        Connect
+    </button>
+
+    <hr>
+
+    <input
+        type="text"
+        id="messageInput"
+        placeholder="Enter message">
+
+    <button id="sendBtn">
+        Send Message
+    </button>
+
+    <h2>Connection Status</h2>
+
+    <p id="status">
+        Not Connected
+    </p>
+
+    <h2>Messages</h2>
+
+    <div id="messages"></div>
+
+    <!-- STOMP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+
+    <script src="../js/config.js"></script>
+
+    <script>
+
+        let stompClient = null;
+
+        let currentBookingId = null;
+
+        // =========================
+        // CONNECT
+        // =========================
+
+        function connectWebSocket() {
+
+            const token =
+                localStorage.getItem("token");
+
+            currentBookingId =
+                document
+                    .getElementById("bookingId")
+                    .value;
+
+            if (!token) {
+
+                alert("JWT token not found. Please login first.");
+
+                return;
+
+            }
+
+            if (!currentBookingId) {
+
+                alert("Enter booking ID.");
+
+                return;
+
+            }
+
+            // =========================
+            // WEBSOCKET URL
+            // =========================
+
+            const backendUrl =
+                BASE_URL.replace("/api", "");
+
+            const websocketUrl =
+                backendUrl
+                    .replace("https://", "wss://")
+                    .replace("http://", "ws://")
+                + "/ws";
+
+            console.log(
+                "Connecting to:",
+                websocketUrl);
+
+            // =========================
+            // CREATE STOMP CLIENT
+            // =========================
+
+            stompClient =
+                new StompJs.Client({
+
+                    brokerURL: websocketUrl,
+
+                    connectHeaders: {
+
+                        Authorization:
+                            "Bearer " + token
+
+                    },
+
+                    reconnectDelay: 0,
+
+                    debug: function (message) {
+
+                        console.log(
+                            "STOMP:",
+                            message);
+
+                    }
+
+                });
+
+            // =========================
+            // CONNECTED
+            // =========================
+
+            stompClient.onConnect =
+                function () {
+
+                    document
+                        .getElementById("status")
+                        .textContent =
+                        "Connected";
+
+                    console.log(
+                        "WebSocket connected");
+
+                    // =========================
+                    // SUBSCRIBE
+                    // =========================
+
+                    stompClient.subscribe(
+
+                        "/topic/bookings/"
+                            + currentBookingId,
+
+                        function (message) {
+
+                            const chatMessage =
+                                JSON.parse(
+                                    message.body);
+
+                            console.log(
+                                "Message received:",
+                                chatMessage);
+
+                            displayMessage(
+                                chatMessage);
+
+                        }
+
+                    );
+
+                    console.log(
+                        "Subscribed to booking:",
+                        currentBookingId);
+
+                };
+
+            // =========================
+            // STOMP ERROR
+            // =========================
+
+            stompClient.onStompError =
+                function (frame) {
+
+                    console.error(
+                        "STOMP Error:",
+                        frame);
+
+                    document
+                        .getElementById("status")
+                        .textContent =
+                        "STOMP Error";
+
+                };
+
+            // =========================
+            // WEBSOCKET ERROR
+            // =========================
+
+            stompClient.onWebSocketError =
+                function (error) {
+
+                    console.error(
+                        "WebSocket Error:",
+                        error);
+
+                    document
+                        .getElementById("status")
+                        .textContent =
+                        "WebSocket Error";
+
+                };
+
+            // =========================
+            // ACTIVATE
+            // =========================
+
+            stompClient.activate();
+
+        }
+
+        // =========================
+        // SEND MESSAGE
+        // =========================
+
+        function sendMessage() {
+
+            const message =
+                document
+                    .getElementById("messageInput")
+                    .value
+                    .trim();
+
+            if (!stompClient ||
+                    !stompClient.connected) {
+
+                alert(
+                    "WebSocket is not connected.");
+
+                return;
+
+            }
+
+            if (!message) {
+
+                alert(
+                    "Enter a message.");
+
+                return;
+
+            }
+
+            stompClient.publish({
+
+                destination:
+                    "/app/chat.send",
+
+                body: JSON.stringify({
+
+                    bookingId:
+                        Number(currentBookingId),
+
+                    message:
+                        message
+
+                })
+
+            });
+
+            document
+                .getElementById("messageInput")
+                .value = "";
+
+        }
+
+        // =========================
+        // DISPLAY MESSAGE
+        // =========================
+
+        function displayMessage(
+                chatMessage) {
+
+            const messagesContainer =
+                document.getElementById(
+                    "messages");
+
+            const messageElement =
+                document.createElement("p");
+
+            messageElement.textContent =
+                chatMessage.senderName
+                + ": "
+                + chatMessage.message;
+
+            messagesContainer.appendChild(
+                messageElement);
+
+        }
+
+        // =========================
+        // BUTTON EVENTS
+        // =========================
+
+        document
+            .getElementById("connectBtn")
+            .addEventListener(
+                "click",
+                connectWebSocket);
+
+        document
+            .getElementById("sendBtn")
+            .addEventListener(
+                "click",
+                sendMessage);
+
+    </script>
+
+</body>
+
+</html>

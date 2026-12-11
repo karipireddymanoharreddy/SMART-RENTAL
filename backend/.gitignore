@@ -1,0 +1,76 @@
+# ==============================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# Secret configuration files
+application-secret.properties
+application-secret.yml
+application-secret.yaml
+
+# Local development configuration (if it contains secrets)
+application-dev.yml
+application-prod.yml
+
+# ==============================
+# JAVA / MAVEN
+# ==============================
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ==============================
+# STS / ECLIPSE
+# ==============================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ==============================
+# INTELLIJ IDEA
+# ==============================
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ==============================
+# NETBEANS
+# ==============================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ==============================
+# BUILD FILES
+# ==============================
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ==============================
+# VS CODE
+# ==============================
+.vscode/
+
+# ==============================
+# LOGS
+# ==============================
+*.log
+logs/
+
+# ==============================
+# OPERATING SYSTEM
+# ==============================
+.DS_Store
+Thumbs.db

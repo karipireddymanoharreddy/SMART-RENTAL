@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Rental Details | Smart Rental Platform
+    </title>
+
+
+    <!-- =====================================================
+         YOUR PAGE CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="../css/rental-details.css">
+
+
+    <!-- =====================================================
+         LEAFLET CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-sA+zWATbFveLLNqWO2gtiw3HL/lh1giY/Inf1BJ0z14=" crossorigin="">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <h2>
+                Smart Rental Platform
+            </h2>
+
+        </div>
+
+
+        <nav>
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="wishlist.html">
+                Wishlist
+            </a>
+
+            <a href="bookings.html">
+                My Bookings
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         BACK BUTTON
+         ===================================================== -->
+
+    <div class="back-container">
+
+        <a href="../index.html" class="back-btn">
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         RENTAL DETAILS
+         ===================================================== -->
+
+    <main class="details-container">
+
+
+        <!-- =================================================
+             RENTAL IMAGES
+             ================================================= -->
+
+        <div class="details-image">
+
+            <div id="rentalImages" class="details-image-grid">
+
+                <img src="https://via.placeholder.com/700x450" alt="Rental Image">
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             RENTAL INFORMATION
+             ================================================= -->
+
+        <div class="details-content">
+
+
+            <!-- TITLE -->
+
+            <h1 id="rentalTitle">
+                Rental Title
+            </h1>
+
+
+            <!-- CATEGORY -->
+
+            <p>
+
+                <strong>
+                    Category :
+                </strong>
+
+                <span id="rentalCategory">
+                    Electronics
+                </span>
+
+            </p>
+
+
+            <!-- LOCATION -->
+
+            <p>
+
+                <strong>
+                    Location :
+                </strong>
+
+                <span id="rentalLocation">
+                    Hyderabad
+                </span>
+
+            </p>
+
+
+            <!-- OWNER -->
+
+            <p>
+
+                <strong>
+                    Owner :
+                </strong>
+
+                <span id="rentalOwner">
+                    Owner Name
+                </span>
+
+            </p>
+
+
+            <!-- OWNER PHONE -->
+
+            <p>
+
+                <strong>
+                    Phone :
+                </strong>
+
+                <span id="rentalOwnerPhone">
+                    Not available
+                </span>
+
+            </p>
+
+
+            <!-- STATUS -->
+
+            <p>
+
+                <strong>
+                    Status :
+                </strong>
+
+                <span id="rentalAvailable" class="available">
+                    Available
+                </span>
+
+            </p>
+
+
+            <!-- RATING -->
+
+            <p>
+
+                <strong>
+                    Rating :
+                </strong>
+
+                <span id="averageRating">
+                    ⭐ 0.0
+                </span>
+
+                (
+                <span id="totalReviews">
+                    0
+                </span>
+                Reviews
+                )
+
+            </p>
+
+
+            <!-- PRICE -->
+
+            <h2 id="rentalPrice" class="price">
+                ₹0 / Day
+            </h2>
+
+
+            <!-- DESCRIPTION -->
+
+            <h3>
+                Description
+            </h3>
+
+            <p id="rentalDescription">
+                Rental description...
+            </p>
+
+
+            <!-- BUTTONS -->
+
+            <div class="action-buttons">
+
+                <button id="bookNowBtn" type="button">
+                    Book Now
+                </button>
+
+
+                <button id="wishlistBtn" type="button">
+                    ❤️ Add Wishlist
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         RENTAL LOCATION
+         ===================================================== -->
+
+    <section class="map-section">
+
+        <div class="map-header">
+
+            <div>
+
+                <h2>
+                    📍 Rental Location
+                </h2>
+
+
+                <p id="mapLocation">
+                    Loading location...
+                </p>
+
+
+                <p id="mapError" class="map-error" style="display: none;">
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MAP CONTAINER
+             ================================================= -->
+
+        <div id="rentalMap" class="rental-map"></div>
+
+    </section>
+
+
+    <!-- =====================================================
+         REVIEWS
+         ===================================================== -->
+
+    <section class="reviews-section">
+
+        <h2>
+            Customer Reviews
+        </h2>
+
+
+        <div id="reviewContainer">
+
+            <p>
+                Loading reviews...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ADD REVIEW
+         ===================================================== -->
+
+    <section class="review-form">
+
+        <h2>
+            Write a Review
+        </h2>
+
+
+        <!-- RATING -->
+
+        <div class="form-group">
+
+            <label for="reviewRating">
+                Rating
+            </label>
+
+
+            <select id="reviewRating">
+
+                <option value="5">
+                    ★★★★★ (5)
+                </option>
+
+                <option value="4">
+                    ★★★★☆ (4)
+                </option>
+
+                <option value="3">
+                    ★★★☆☆ (3)
+                </option>
+
+                <option value="2">
+                    ★★☆☆☆ (2)
+                </option>
+
+                <option value="1">
+                    ★☆☆☆☆ (1)
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- REVIEW -->
+
+        <div class="form-group">
+
+            <label for="reviewComment">
+                Review
+            </label>
+
+
+            <textarea id="reviewComment" rows="5" placeholder="Write your review here..."></textarea>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button id="submitReviewBtn" type="button">
+            Submit Review
+        </button>
+
+    </section>
+
+
+    <!-- =====================================================
+         LOADING OVERLAY
+         ===================================================== -->
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+
+        <div class="loader">
+            Loading...
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/config.js"></script>
+
+    <script src="../js/api.js"></script>
+
+
+    <!-- =====================================================
+         LEAFLET JS
+         ===================================================== -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+
+    <!-- =====================================================
+         RENTAL DETAILS JS
+         ===================================================== -->
+
+    <script src="../js/rental-details.js"></script>
+
+    <script src="../js/grok.js"></script>
+
+
+</body>
+
+</html>

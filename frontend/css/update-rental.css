@@ -1,0 +1,296 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#f5f7fa;
+
+    color:#333;
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:15px 40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.navbar h2{
+
+    font-size:24px;
+
+}
+
+.navbar nav{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.navbar a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+.navbar a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.page-title{
+
+    text-align:center;
+
+    margin:30px 0;
+
+}
+
+.page-title h1{
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+}
+
+.page-title p{
+
+    color:#666;
+
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.form-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:40px;
+
+}
+
+.form-card{
+
+    width:650px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    box-shadow:0 2px 12px rgba(0,0,0,0.1);
+
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:6px;
+
+    font-size:15px;
+
+}
+
+.form-group textarea{
+
+    resize:vertical;
+
+    min-height:120px;
+
+}
+
+.form-group input[type="file"]{
+
+    padding:8px;
+
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+#imagePreview{
+
+    width:100%;
+
+    max-height:300px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    display:none;
+
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#0b5ed7;
+
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading-overlay{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.4);
+
+}
+
+.loader{
+
+    background:white;
+
+    padding:20px 35px;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+    .navbar nav{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .form-card{
+
+        width:90%;
+
+    }
+
+}

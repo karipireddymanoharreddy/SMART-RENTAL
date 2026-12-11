@@ -1,0 +1,10 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+frontend/oracleJdk*/
+backend/target/
+backend/src/main/java/com/example/rental_platform/service/oracleJdk-27/ 

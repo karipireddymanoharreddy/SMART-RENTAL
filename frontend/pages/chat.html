@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Rental Chat</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Chat CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/chat.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         CHAT PAGE
+    ========================== -->
+
+    <main class="chat-page">
+
+        <section class="chat-container">
+
+            <!-- =========================
+                 HEADER
+            ========================== -->
+
+            <header class="chat-header">
+
+                <button
+                    id="backBtn"
+                    class="back-btn"
+                    type="button">
+
+                    ← Back
+
+                </button>
+
+                <div class="chat-profile">
+
+                    <div
+                        id="chatAvatar"
+                        class="chat-avatar">
+
+                        R
+
+                    </div>
+
+                    <div class="chat-user-info">
+
+                        <h1 id="chatTitle">
+                            Rental Chat
+                        </h1>
+
+                        <p id="connectionStatus">
+                            Connecting...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =========================
+                 ERROR
+            ========================== -->
+
+            <div
+                id="chatError"
+                class="chat-error"
+                hidden>
+            </div>
+
+
+            <!-- =========================
+                 CHAT MESSAGES
+            ========================== -->
+
+            <div
+                id="chatMessages"
+                class="chat-messages">
+
+                <div
+                    id="loadingMessages"
+                    class="loading-messages">
+
+                    Loading messages...
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 MESSAGE INPUT
+            ========================== -->
+
+            <form
+                id="messageForm"
+                class="message-form">
+
+                <button
+                    type="button"
+                    id="emojiBtn"
+                    class="emoji-btn">
+
+                    😊
+
+                </button>
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    class="message-input"
+                    placeholder="Type a message..."
+                    maxlength="2000"
+                    autocomplete="off"
+                    required>
+
+                <button
+                    type="submit"
+                    id="sendMessageBtn"
+                    class="send-btn"
+                    disabled>
+
+                    ➤ Send
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         STOMP
+    ========================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+
+
+    <!-- =========================
+         CONFIG
+    ========================== -->
+
+    <script src="../js/config.js"></script>
+
+
+    <!-- =========================
+         CHAT JS
+    ========================== -->
+
+    <script src="../js/chat.js"></script>
+
+</body>
+
+</html>

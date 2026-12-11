@@ -1,0 +1,374 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+
+    background: #f5f7fa;
+
+    color: #333;
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    background: #0d6efd;
+
+    color: white;
+
+    padding: 15px 40px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.navbar h2 {
+
+    font-size: 24px;
+
+}
+
+.navbar nav {
+
+    display: flex;
+
+    gap: 20px;
+
+}
+
+.navbar a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+.navbar a:hover {
+
+    text-decoration: underline;
+
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.page-title {
+
+    text-align: center;
+
+    margin: 30px 0;
+
+}
+
+.page-title h1 {
+
+    font-size: 34px;
+
+    margin-bottom: 10px;
+
+}
+
+.page-title p {
+
+    color: #666;
+
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.form-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-bottom: 40px;
+
+}
+
+.form-card {
+
+    width: 650px;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+}
+
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 120px;
+
+}
+
+.form-group input[type="file"] {
+
+    padding: 8px;
+
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+#imagePreview {
+
+    width: 100%;
+
+    max-height: 300px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+
+    display: none;
+
+}
+
+.selected-images-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.selected-images-preview img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.image-upload-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.image-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d6efd;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.image-count-badge.warning-badge {
+    background: #dc3545;
+}
+
+.create-rental-map {
+    width: 100%;
+    height: 400px;
+    min-height: 400px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+#createMapError {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#createMapError.error {
+    color: #c82333;
+    background: rgba(200, 35, 51, 0.08);
+    border: 1px solid rgba(200, 35, 51, 0.2);
+}
+
+#createMapError.warning {
+    color: #856404;
+    background: rgba(255, 243, 205, 0.9);
+    border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+.map-help {
+    margin-top: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0d6efd;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+button:hover {
+
+    background: #0b5ed7;
+
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading-overlay {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: rgba(0, 0, 0, .4);
+
+}
+
+.loader {
+
+    background: white;
+
+    padding: 20px 35px;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+    .navbar nav {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+    .form-card {
+
+        width: 90%;
+
+    }
+
+}

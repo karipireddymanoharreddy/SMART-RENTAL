@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Rental | Smart Rental Platform</title>
+
+    <!-- =========================
+         MAIN CSS
+         ========================= -->
+    <link rel="stylesheet" href="../css/create-rental.css">
+
+    <!-- =========================
+         LEAFLET MAP CSS
+         ========================= -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+         ========================= -->
+
+    <header class="navbar">
+
+        <h2>
+            Smart Rental Platform
+        </h2>
+
+        <nav>
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="my-rentals.html">
+                My Rentals
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE TITLE
+         ========================= -->
+
+    <section class="page-title">
+
+        <h1>
+            Add New Rental
+        </h1>
+
+        <p>
+            Fill in the details below to list your rental item.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         CREATE RENTAL FORM
+         ========================= -->
+
+    <div class="form-container">
+
+        <div class="form-card">
+
+            <form id="createRentalForm" enctype="multipart/form-data">
+
+                <!-- =========================
+                     TITLE
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="title">
+                        Title
+                    </label>
+
+                    <input type="text" id="title" name="title" required>
+
+                </div>
+
+
+                <!-- =========================
+                     DESCRIPTION
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea id="description" name="description" rows="5" required></textarea>
+
+                </div>
+
+
+                <!-- =========================
+                     CATEGORY
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Vehicles">
+                            Vehicles
+                        </option>
+
+                        <option value="Furniture">
+                            Furniture
+                        </option>
+
+                        <option value="Sports">
+                            Sports
+                        </option>
+
+                        <option value="Books">
+                            Books
+                        </option>
+
+                        <option value="Fashion">
+                            Fashion
+                        </option>
+
+                        <option value="Tools">
+                            Tools
+                        </option>
+
+                        <option value="Others">
+                            Others
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =========================
+                     PRICE
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="pricePerDay">
+                        Price Per Day (₹)
+                    </label>
+
+                    <input type="number" id="pricePerDay" name="pricePerDay" min="1" step="0.01" required>
+
+                </div>
+
+
+                <!-- =========================
+                     LOCATION
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input type="text" id="location" name="location" placeholder="Enter city, address, or neighborhood"
+                        required>
+
+                </div>
+
+
+                <!-- =========================
+                     PHONE NUMBER
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit phone number"
+                        inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" required>
+
+                    <p class="map-help">
+                        Enter the phone number that renters can use
+                        to contact you.
+                    </p>
+
+                </div>
+
+
+                <!-- =========================
+                     MAP
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="createRentalMap">
+                        Pick Location from Map
+                    </label>
+
+                    <div id="createRentalMap" class="create-rental-map"></div>
+
+                    <div id="createMapError" class="map-error" style="display: none;"></div>
+
+                    <p class="map-help">
+                        Click the map to choose the rental location;
+                        the address will appear above.
+                    </p>
+
+                </div>
+
+
+                <!-- =========================
+                     IMAGES
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <label for="image">
+                        Rental Images (up to 5)
+                    </label>
+
+                    <input type="file" id="image" name="images" accept="image/*" multiple>
+
+                    <div class="image-upload-info">
+
+                        <p id="selectedFilesText" class="map-help">
+                            You may choose up to 5 photos
+                            for the rental listing.
+                        </p>
+
+                        <span id="imageCountBadge" class="image-count-badge">
+                            5 remaining
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     IMAGE PREVIEW
+                     ========================= -->
+
+                <div class="form-group">
+
+                    <div id="imagePreviewGrid" class="selected-images-preview"></div>
+
+                </div>
+
+
+                <!-- =========================
+                     SUBMIT
+                     ========================= -->
+
+                <button type="submit">
+                    Create Rental
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         LOADING OVERLAY
+         ========================= -->
+
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+
+        <div class="loader">
+            Loading...
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+         ========================= -->
+
+    <!-- Application Configuration -->
+    <script src="../js/config.js"></script>
+
+    <!-- API Functions -->
+    <script src="../js/api.js"></script>
+
+    <!-- Leaflet Map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- Create Rental JavaScript -->
+    <script src="../js/create-rental.js"></script>
+
+</body>
+
+</html>

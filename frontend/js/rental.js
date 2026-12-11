@@ -1,0 +1,1 @@
+// Rental page logic placeholder

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Rental Platform</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- NAVIGATION BAR -->
+    <!-- ========================= -->
+
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                Smart Rental
+            </a>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/wishlist.html">
+                    Wishlist
+                    (<span id="wishlistCount">0</span>)
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/my-rentals.html">
+                    My Rentals
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/my-bookings.html">
+                    My Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/owner-bookings.html">
+                    Owner Bookings
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/profile.html">
+                    Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="pages/chat.html" id="chatNavLink" style="display: none;">
+                    💬 Chat
+                </a>
+            </li>
+
+            <!-- Admin Link -->
+            <li>
+                <a href="pages/admin-dashboard.html" id="adminLink" style="display: none;">
+                    Admin
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Right Side -->
+        <div class="nav-right">
+
+            <!-- Notification -->
+            <a href="pages/notifications.html" class="notification-link" id="notificationLink">
+
+                🔔
+
+                <span id="notificationCount">
+                    0
+                </span>
+
+            </a>
+
+            <!-- Welcome User -->
+            <span id="welcomeUser">
+                Welcome, Guest
+            </span>
+
+            <!-- Guest Action Links -->
+            <a href="pages/login.html" id="loginLink" class="nav-auth-btn" style="display: none;">
+                Login
+            </a>
+
+            <a href="pages/register.html" id="registerLink" class="nav-auth-btn register" style="display: none;">
+                Register
+            </a>
+
+            <!-- Logout -->
+            <button id="logoutBtn" style="display: none;">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ========================= -->
+    <!-- HERO SECTION -->
+    <!-- ========================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Rent Anything,
+                Anytime,
+                Anywhere
+            </h1>
+
+            <p>
+                Discover thousands of rental items
+                including electronics, vehicles,
+                furniture, cameras and much more.
+            </p>
+
+            <!-- Search -->
+            <div class="search-box">
+
+                <input type="text" id="searchInput" placeholder="Search rentals...">
+
+                <button id="searchBtn">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img src="https://i.pinimg.com/1200x/77/98/45/7798455cf9b2dc2229c7db6743377453.jpg" alt="Rental Hero">
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- RENTAL CATEGORIES -->
+    <!-- ========================= -->
+
+    <section class="categories">
+
+        <h2>
+            Browse by Category
+        </h2>
+
+        <div class="category-grid">
+
+            <div class="category-card" data-category="Electronics">
+
+                💻
+
+                <h3>
+                    Electronics
+                </h3>
+
+            </div>
+
+
+            <div class="category-card" data-category="Vehicles">
+
+                🚗
+
+                <h3>
+                    Vehicles
+                </h3>
+
+            </div>
+
+
+            <div class="category-card" data-category="Furniture">
+
+                🛋️
+
+                <h3>
+                    Furniture
+                </h3>
+
+            </div>
+
+
+            <div class="category-card" data-category="Cameras">
+
+                📷
+
+                <h3>
+                    Cameras
+                </h3>
+
+            </div>
+
+
+            <div class="category-card" data-category="Sports">
+
+                ⚽
+
+                <h3>
+                    Sports
+                </h3>
+
+            </div>
+
+
+            <div class="category-card" data-category="Tools">
+
+                🛠️
+
+                <h3>
+                    Tools
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- FEATURED RENTALS -->
+    <!-- ========================= -->
+
+    <section class="featured-rentals">
+
+        <h2>
+            Featured Rentals
+        </h2>
+
+        <div id="rentalContainer" class="rental-grid">
+
+            <!-- Rental cards will be added here dynamically -->
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- FEATURES SECTION -->
+    <!-- ========================= -->
+
+    <section class="features">
+
+        <h2>
+            Why Choose Smart Rental?
+        </h2>
+
+        <div class="feature-container">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔒
+                </div>
+
+                <h3>
+                    Secure Booking
+                </h3>
+
+                <p>
+                    Book rental items safely with secure authentication
+                    and trusted owners.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Fast & Easy
+                </h3>
+
+                <p>
+                    Find, book and manage rentals quickly with a simple
+                    and user-friendly interface.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    Verified Users
+                </h3>
+
+                <p>
+                    Every registered user is authenticated, making rentals
+                    more reliable and trustworthy.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- Company -->
+            <div class="footer-section">
+
+                <h3>
+                    Smart Rental
+                </h3>
+
+                <p>
+                    A modern rental platform that makes
+                    renting simple, secure and affordable.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/rentals.html">
+                            Rentals
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/login.html">
+                            Login
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/register.html">
+                            Register
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Contact -->
+            <div class="footer-section">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+                    Email : karipireddymanoharreddy@gmail.com
+                </p>
+
+                <p>
+                    Phone : +91 9000824146
+                </p>
+
+                <p>
+                    Location : Hyderabad, India
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <p class="copyright">
+
+            © 2026 Smart Rental Platform.
+
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+
+
+
+    <!-- ========================= -->
+    <!-- MAIN JAVASCRIPT -->
+    <!-- ========================= -->
+
+
+    <script src="js/config.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/home.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- LOADING OVERLAY -->
+    <!-- ========================= -->
+
+    <div id="loadingOverlay" class="loading-overlay">
+
+        <div class="spinner"></div>
+
+    </div>
+
+
+    <script src="js/grok.js"></script>
+
+</body>
+
+</html>

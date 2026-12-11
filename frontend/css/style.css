@@ -1,0 +1,1327 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   COLOR SYSTEM (Professional palette)
+========================= */
+
+:root{
+    /* Core brand colors — deep navy + muted gold accent */
+    --color-primary:#1e3a5f;        /* deep navy - main brand color */
+    --color-primary-dark:#152a45;   /* darker navy for hover states */
+    --color-primary-light:#e8edf3;  /* pale navy tint for backgrounds */
+
+    --color-accent:#b8894f;         /* muted bronze/gold accent */
+    --color-accent-dark:#9c7340;    /* darker accent for hover */
+
+    --color-success:#2f7d54;        /* muted green for "available" */
+    --color-danger:#a13d3d;         /* muted brick red for destructive actions */
+    --color-danger-dark:#8a3232;
+
+    --color-warning:#b8894f;        /* reuse accent for ratings/stars */
+
+    --color-text-dark:#1f2937;      /* headings */
+    --color-text-body:#4b5563;      /* paragraph text */
+    --color-text-muted:#6b7280;     /* secondary/small text */
+    --color-text-light:#9ca3af;     /* footer captions */
+
+    --color-bg:#f6f7f9;             /* page background */
+    --color-bg-alt:#eef1f5;         /* section background */
+    --color-surface:#ffffff;        /* card/panel background */
+
+    --color-border:#d8dde3;
+
+    --color-footer-bg:#1a2432;      /* footer / dark surfaces */
+    --color-footer-heading:#c9a876; /* footer heading accent */
+    --color-footer-text:#cbd2db;
+    --color-footer-border:#33404f;
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    background:var(--color-bg);
+    color:var(--color-text-body);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--color-surface);
+    padding:18px 70px;
+    box-shadow:0 2px 10px rgba(30,58,95,.08);
+}
+
+.logo a{
+    text-decoration:none;
+    font-size:30px;
+    font-weight:700;
+    color:var(--color-primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--color-text-dark);
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--color-primary);
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+#welcomeUser{
+    font-weight:600;
+    color:var(--color-text-dark);
+}
+
+#logoutBtn{
+    background:var(--color-danger);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-auth-btn{
+    text-decoration:none;
+    background:var(--color-primary);
+    color:white;
+    padding:8px 16px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14px;
+    transition:.3s;
+    display:inline-block;
+}
+
+.nav-auth-btn:hover{
+    opacity:.9;
+}
+
+.nav-auth-btn.register{
+    background:transparent;
+    color:var(--color-primary);
+    border:1px solid var(--color-primary);
+}
+
+.nav-auth-btn.register:hover{
+    background:var(--color-primary);
+    color:white;
+}
+
+#logoutBtn:hover{
+    background:var(--color-danger-dark);
+}
+
+/* =========================
+   NOTIFICATION ICON
+========================= */
+
+.notification-link{
+    position:relative;
+    text-decoration:none;
+    font-size:26px;
+    margin-right:20px;
+}
+
+#notificationCount{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    background:var(--color-danger);
+    color:white;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    font-size:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* =========================
+   NOTIFICATION CARD
+========================= */
+
+.notification-card{
+    background:var(--color-surface);
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(30,58,95,.1);
+    cursor:pointer;
+}
+
+.notification-card h3{
+    margin-bottom:10px;
+}
+
+.notification-card small{
+    color:var(--color-text-muted);
+}
+
+/* =========================
+   READ / UNREAD NOTIFICATIONS
+========================= */
+
+.notification-card.unread{
+    border-left:5px solid var(--color-primary);
+    background:var(--color-primary-light);
+}
+
+.notification-card.read{
+    opacity:.7;
+}
+
+/* =========================
+   NOTIFICATION ACTIONS
+========================= */
+
+.notification-actions{
+    margin:20px;
+    text-align:right;
+}
+
+#markAllBtn{
+    padding:10px 20px;
+    border:none;
+    background:var(--color-primary);
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#markAllBtn:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:90px 80px;
+    gap:60px;
+    background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    top:-80px;
+    right:-80px;
+    width:400px;
+    height:400px;
+    background:rgba(255,255,255,.05);
+    border-radius:50%;
+}
+
+.hero::after{
+    content:'';
+    position:absolute;
+    bottom:-100px;
+    left:-60px;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.04);
+    border-radius:50%;
+}
+
+.hero-content{
+    flex:1;
+    z-index:1;
+}
+
+.hero-content h1{
+    font-size:56px;
+    color:white;
+    margin-bottom:20px;
+    line-height:1.15;
+    font-weight:700;
+}
+
+.hero-content p{
+    font-size:19px;
+    color:rgba(255,255,255,.88);
+    margin-bottom:38px;
+    line-height:1.8;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box{
+    display:flex;
+    max-width:560px;
+    gap:10px;
+}
+
+.search-box input{
+    flex:1;
+    padding:16px 20px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    box-shadow:0 4px 20px rgba(0,0,0,.15);
+    background:white;
+    color:#1f2937;
+}
+
+.search-box input::placeholder{
+    color:#9ca3af;
+}
+
+.search-box input:focus{
+    box-shadow:0 4px 24px rgba(0,0,0,.2);
+}
+
+.search-box button{
+    background:white;
+    color:#1e3a5f;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:700;
+    font-size:15px;
+    box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+
+.search-box button:hover{
+    background:#f0f4ff;
+    transform:translateY(-1px);
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.hero-image{
+    flex:1;
+    text-align:center;
+    z-index:1;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:520px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    animation:floatImg 4s ease-in-out infinite;
+}
+
+@keyframes floatImg{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories{
+    padding:80px;
+    background:var(--color-bg-alt);
+}
+
+.categories h2{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:50px;
+    color:var(--color-text-dark);
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.category-card{
+    background:var(--color-surface);
+    border-radius:15px;
+    padding:40px 20px;
+    text-align:center;
+    font-size:45px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(30,58,95,.08);
+}
+
+.category-card h3{
+    margin-top:20px;
+    font-size:22px;
+    color:#334155;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    background:var(--color-primary);
+    color:white;
+}
+
+.category-card:hover h3{
+    color:white;
+}
+
+/* =========================
+   FEATURED RENTALS
+========================= */
+
+.featured-rentals{
+    padding:80px;
+}
+
+.featured-rentals h2{
+    text-align:center;
+    font-size:38px;
+    margin-bottom:50px;
+    color:var(--color-text-dark);
+}
+
+.rental-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,320px));
+    justify-content:center;
+    gap:30px;
+}
+
+.rental-card{
+    background:var(--color-surface);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(30,58,95,.08);
+    transition:.3s;
+}
+
+.rental-card:hover{
+    transform:translateY(-8px);
+}
+
+.rental-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px 15px 0 0;
+}
+
+.rental-info{
+    padding:20px;
+}
+
+.rental-info h3{
+    margin-bottom:10px;
+    color:var(--color-text-dark);
+}
+
+.rental-info p{
+    color:var(--color-text-body);
+    margin-bottom:10px;
+}
+
+/* =========================
+   RATING
+========================= */
+
+.rating {
+    margin: 10px 0;
+    color: var(--color-accent);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--color-primary);
+}
+
+.view-btn{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:var(--color-primary);
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    padding:80px;
+    background:var(--color-surface);
+}
+
+.features h2{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+    color:var(--color-text-dark);
+}
+
+.feature-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.feature-card{
+    width:320px;
+    background:var(--color-bg-alt);
+    padding:35px;
+    border-radius:15px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 4px 15px rgba(30,58,95,.08);
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+}
+
+.feature-icon{
+    font-size:50px;
+    margin-bottom:20px;
+    color:var(--color-accent);
+}
+
+.feature-card h3{
+    margin-bottom:15px;
+    color:var(--color-primary);
+}
+
+.feature-card p{
+    color:var(--color-text-muted);
+    line-height:1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:var(--color-footer-bg);
+    color:white;
+    padding:60px 80px 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.footer-section{
+    flex:1;
+    min-width:250px;
+}
+
+.footer-section h3{
+    margin-bottom:20px;
+    color:var(--color-footer-heading);
+}
+
+.footer-section p{
+    line-height:1.8;
+    color:var(--color-footer-text);
+}
+
+.footer-section ul{
+    list-style:none;
+}
+
+.footer-section ul li{
+    margin-bottom:10px;
+}
+
+.footer-section ul li a{
+    text-decoration:none;
+    color:var(--color-footer-text);
+    transition:.3s;
+}
+
+.footer-section ul li a:hover{
+    color:white;
+}
+
+footer hr{
+    margin:40px 0 20px;
+    border:1px solid var(--color-footer-border);
+}
+
+.copyright{
+    text-align:center;
+    color:var(--color-text-light);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .nav-right{
+        flex-direction:column;
+    }
+
+    .hero{
+        flex-direction:column;
+        padding:50px 20px;
+        text-align:center;
+    }
+
+    .hero-content h1{
+        font-size:38px;
+    }
+
+    .hero-content p{
+        font-size:17px;
+    }
+
+    .search-box{
+        flex-direction:column;
+        max-width:100%;
+    }
+
+    .categories{
+        padding:40px 20px;
+    }
+
+    .categories h2{
+        font-size:30px;
+    }
+
+    .featured-rentals{
+        padding:40px 20px;
+    }
+
+    .featured-rentals h2{
+        font-size:30px;
+    }
+
+    .features{
+        padding:40px 20px;
+    }
+
+    .features h2{
+        font-size:32px;
+    }
+
+    .feature-card{
+        width:100%;
+    }
+
+    footer{
+        padding:40px 20px;
+    }
+
+    .footer-container{
+        flex-direction:column;
+    }
+
+}
+
+/* =========================
+   CHAT PAGE
+========================= */
+
+.chat-container{
+    display:flex;
+    height:100vh;
+    background:var(--color-bg-alt);
+}
+
+.chat-sidebar{
+    width:300px;
+    background:var(--color-footer-bg);
+    color:white;
+    padding:20px;
+}
+
+.chat-sidebar h2{
+    margin-bottom:25px;
+}
+
+.chat-user{
+    background:#2c3a4d;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.chat-user.active{
+    background:var(--color-primary);
+}
+
+.chat-window{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    background:var(--color-primary);
+    color:white;
+    padding:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.chat-messages{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    background:var(--color-surface);
+}
+
+.chat-input{
+    display:flex;
+    padding:20px;
+    background:var(--color-bg-alt);
+}
+
+.chat-input input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.chat-input button{
+    margin-left:15px;
+    padding:12px 30px;
+    border:none;
+    background:var(--color-primary);
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.chat-input button:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   RENTAL DETAILS
+========================= */
+
+.rental-details{
+    max-width:1200px;
+    margin:50px auto;
+    display:flex;
+    gap:40px;
+    align-items:flex-start;
+    padding:20px;
+}
+
+.details-image{
+    flex:1;
+}
+
+.details-image img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(30,58,95,.15);
+}
+
+.details-content{
+    flex:1;
+}
+
+.details-content h1{
+    font-size:38px;
+    margin-bottom:20px;
+    color:var(--color-text-dark);
+}
+
+.details-content p{
+    margin-bottom:15px;
+    font-size:18px;
+    color:var(--color-text-body);
+}
+
+.details-content h2{
+    color:var(--color-primary);
+    margin:25px 0;
+    font-size:32px;
+}
+
+.details-content h3{
+    margin-bottom:10px;
+}
+
+#bookNowBtn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:8px;
+    background:var(--color-primary);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#bookNowBtn:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   AVAILABILITY STATUS
+========================= */
+
+.available{
+    color:var(--color-success);
+    font-weight:bold;
+}
+
+.not-available{
+    color:var(--color-danger);
+    font-weight:bold;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews-section {
+    margin-top: 40px;
+}
+
+.review-card{
+    background:var(--color-surface);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(30,58,95,.1);
+}
+
+.review-card h4 {
+    margin-bottom: 8px;
+}
+
+.review-card small {
+    color: var(--color-text-muted);
+}
+
+.review-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.review-stars{
+    color:var(--color-accent);
+    font-size:18px;
+}
+
+/* =========================
+   REVIEW FORM
+========================= */
+
+.review-form{
+    width:60%;
+    margin:auto;
+    padding:20px;
+    background:var(--color-surface);
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(30,58,95,.1);
+}
+
+.review-form textarea{
+    width:100%;
+    padding:10px;
+    resize:none;
+}
+
+.review-form select{
+    width:100%;
+    padding:10px;
+}
+
+.review-form button{
+    padding:10px 20px;
+    background:var(--color-primary);
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.review-form button:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   BOOKING PAGE
+========================= */
+
+.booking-container{
+    max-width:500px;
+    margin:60px auto;
+    background:var(--color-surface);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(30,58,95,.1);
+}
+
+.booking-container h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:var(--color-primary);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--color-border);
+    border-radius:8px;
+    font-size:16px;
+}
+
+#confirmBookingBtn{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    background:var(--color-primary);
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+#confirmBookingBtn:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   MY BOOKINGS
+========================= */
+
+.booking-card{
+    background:var(--color-surface);
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 6px 15px rgba(30,58,95,.1);
+}
+
+.reviewed-btn {
+    background: var(--color-success);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: not-allowed;
+    opacity: .9;
+}
+
+/* =========================
+   WISHLIST
+========================= */
+
+.wishlist-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.wishlist-card{
+    background:var(--color-surface);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(30,58,95,.1);
+}
+
+.wishlist-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.wishlist-card button{
+    background:var(--color-primary);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.wishlist-actions{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.remove-btn{
+    background:var(--color-danger);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background:var(--color-danger-dark);
+}
+
+/* ========================= */
+/* OWNER DASHBOARD */
+/* ========================= */
+
+.page-title{
+    text-align:center;
+    padding:50px 20px 30px;
+}
+
+.page-title h1{
+    font-size:42px;
+    color:var(--color-text-dark);
+    margin-bottom:10px;
+}
+
+.page-title p{
+    color:var(--color-text-muted);
+    font-size:18px;
+}
+
+.dashboard{
+    width:90%;
+    margin:auto;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.dashboard-card{
+    background:var(--color-surface);
+    border-radius:12px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(30,58,95,0.1);
+    transition:0.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-5px);
+}
+
+.dashboard-card h2{
+    font-size:42px;
+    color:var(--color-primary);
+    margin-bottom:10px;
+}
+
+.dashboard-card p{
+    font-size:18px;
+    color:var(--color-text-muted);
+}
+
+.dashboard-actions{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+}
+
+.dashboard-actions button{
+    padding:14px 28px;
+    border:none;
+    border-radius:8px;
+    background:var(--color-primary);
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.dashboard-actions button:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   ADMIN CONTAINER
+========================= */
+
+.admin-container {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.admin-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color:var(--color-text-dark);
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--color-surface);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(30,58,95,.1);
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    margin-top: 10px;
+    color:var(--color-primary);
+}
+
+.quick-actions {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.quick-actions button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--color-primary);
+    color: white;
+    font-size: 16px;
+}
+
+.quick-actions button:hover {
+    background: var(--color-primary-dark);
+}
+
+/* =========================
+   ADMIN BUTTONS
+========================= */
+
+.admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-bottom:30px;
+}
+
+.admin-actions button{
+    background:var(--color-primary);
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.admin-actions button:hover{
+    background:var(--color-primary-dark);
+}
+
+/* =========================
+   ADMIN TABLE
+========================= */
+
+.admin-table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--color-surface);
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:30px;
+}
+
+.admin-table th{
+    background:var(--color-primary);
+    color:white;
+    padding:15px;
+}
+
+.admin-table td{
+    padding:15px;
+    border-bottom:1px solid var(--color-border);
+    text-align:center;
+}
+
+.admin-table tr:hover{
+    background:var(--color-bg-alt);
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.delete-btn{
+    background:var(--color-danger);
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:var(--color-danger-dark);
+}
+
+/* =========================
+   RESPONSIVE ADMIN
+========================= */
+
+@media(max-width:768px){
+
+    .admin-actions{
+        flex-direction:column;
+    }
+
+    .admin-table{
+        font-size:14px;
+    }
+
+    .admin-table th,
+    .admin-table td{
+        padding:10px;
+    }
+
+}
+
+/* =========================
+   LOADING SPINNER
+========================= */
+
+.loading-overlay {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(255,255,255,0.7);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.spinner {
+
+    width: 60px;
+    height: 60px;
+
+    border: 6px solid var(--color-border);
+    border-top: 6px solid var(--color-primary);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
